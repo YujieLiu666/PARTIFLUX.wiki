@@ -6,15 +6,32 @@ cd /code/my_ctsm_code/tools/site_and_regional
 conda activate ctsm_pylib
 
 # Create datasets for a single geographic point
-./subset_data point --lat 50.9626 --lon 13.5651 \
---lon-type 180 \ # explicitly tell CTSM which longitude system you are using
---create-surface \
---uniform-snowpack \ # Simplify snow initialization
---outdir /glade/derecho/scratch/$USER/partiflux_inputs/ \ 
---site DE-Tha \ 
---dompft 8 \ # dominant plant functional type (PFT)
---create-user-mods \
---overwrite
+# Navigate to the CTSM site tools
+cd /code/my_ctsm_code/tools/site_and_regional 
+# Activate the Python environment
+conda activate ctsm_pylib
+
+# Site-specific information
+export my_lat=50.9375
+export my_lon=13.5625
+export my_site=DE-Tha
+export YRSTART=2000
+export YREND=2014
+
+# Create datasets for a single geographic point
+./subset_data point \
+   --lat $my_lat \
+   --lon $my_lon \
+   --lon-type 180 \
+   --site $my_site \
+   --create-surface \
+   --create-datm \
+   --uniform-snowpack \
+   --datm-syr $YRSTART \
+   --datm-eyr $YREND \
+   --dompft=3 \
+   --outdir /glade/work/lyujie/partiflux_input \
+   --overwrite
 ```
 
 Please find out the table for PFT indices [here](https://escomp.github.io/CTSM/release-clm5.0/tech_note/Ecosystem/CLM50_Tech_Note_Ecosystem.html).

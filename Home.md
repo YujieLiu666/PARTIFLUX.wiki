@@ -66,8 +66,22 @@ cd /glade/work/lyujie/partiflux_case
 ./xmlchange DATM_YR_START=2000,DATM_YR_END=2000,DATM_YR_ALIGN=2000
 ./xmlchange CLM_ACCELERATED_SPINUP=on,CLM_FORCE_COLDSTART=on
 ./xmlchange RUN_STARTDATE=1000-01-01
+
+```
+Then, modify `user_nl_datm`,
+```
+echo 'fsurdat = "/glade/work/lyujie/partiflux_input/surfdata_DE-Tha_hist_2000_16pfts_c260316.nc"' >> user_nl_clm
+echo 'hist_nhtfrq(1)=-24' >> user_nl_clm
+echo 'hist_mfilt(1)=365' >> user_nl_clm
+```
+Then, set up your case:
+```
 ./case.setup
 ./case.build
 ./preview_namelists
 #./case.submit
+```
+Also, modify user_nl_datm, I do not know why
+```
+echo "taxmode = 'cycle','cycle','cycle'" >> user_nl_datm
 ```

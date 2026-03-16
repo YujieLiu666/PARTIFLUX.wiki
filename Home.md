@@ -1,3 +1,5 @@
+Please use `ctsm5.4.021` and `--compset 2000_DATM%1PT_CLM60%BGC_SICE_SOCN_SROF_SGLC_SWAV_SESP`.
+
 # 1. Creating surface data
 ```
 # Navigate to the CTSM site tools

@@ -45,7 +45,7 @@ cd ~/code/my_ctsm_code/cime/scripts
 ./create_newcase --case /glade/work/lyujie/partiflux_case --res CLM_USRDAT --compset 2000_DATM%1PT_CLM60%BGC_SICE_SOCN_SROF_SGLC_SWAV_SESP --output-root /glade/derecho/scratch/lyujie/partiflux_output --run-unsupported --user-mods-dir 
 ```
 
-Then go to your case directory
+Then go to your case directory. We are cycling the forcings of available years from FLUXNET for 200 years in AD spin up mode and then 100 years in regular spin up mode.
 ```
 cd /glade/work/lyujie/partiflux_case
 ./xmlchange --force CLM_USRDAT_DIR=/glade/work/lyujie/forcing_DE-Tha/DE-Tha
@@ -81,7 +81,7 @@ Then, set up your case:
 ./preview_namelists
 #./case.submit
 ```
-Also, modify user_nl_datm, I do not know why
+Also, modify user_nl_datm, but I do not know why?
 ```
 echo "taxmode = 'cycle','cycle','cycle'" >> user_nl_datm
 ```

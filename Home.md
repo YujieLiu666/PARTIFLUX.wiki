@@ -1,4 +1,4 @@
-1. Creating surface data
+# 1. Creating surface data
 ```
 # Navigate to the CTSM site tools
 cd /code/my_ctsm_code/tools/site_and_regional 

@@ -85,3 +85,40 @@ Also, modify user_nl_datm, but I do not know why?
 ```
 echo "taxmode = 'cycle','cycle','cycle'" >> user_nl_datm
 ```
+Somehow, it does not work, then I put some codes:
+
+```
+./xmlchange STOP_OPTION=nyears
+./xmlchange STOP_N=200
+./xmlchange REST_N=50
+./xmlchange REST_OPTION=nyears
+./xmlchange RESUBMIT=0
+./xmlchange RUN_TYPE="startup"
+./xmlchange JOB_WALLCLOCK_TIME=03:00:00
+./xmlchange walltime=03:00:00
+./xmlchange CONTINUE_RUN=FALSE
+./xmlchange MAX_TASKS_PER_NODE=1
+./xmlchange MAX_MPITASKS_PER_NODE=1
+./xmlchange NTASKS=-1
+
+./xmlchange DATM_CLMNCEP_YR_ALIGN=1
+./xmlchange RUN_STARTDATE=0001-01-01
+
+./xmlchange DATM_CLMNCEP_YR_START=1996
+./xmlchange DATM_CLMNCEP_YR_END=2014
+
+./xmlchange CLM_FORCE_COLDSTART=on
+./xmlchange CLM_ACCELERATED_SPINUP=on
+```
+And forcing data 
+```
+./xmlchange DIN_LOC_ROOT_CLMFORC="/glade/work/lyujie/forcing_DE-Tha/DE-Tha"
+```
+Then, I re-do 
+```
+./case.setup
+./preview_namelists 
+./case.build
+./case.submit
+```
+

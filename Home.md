@@ -45,7 +45,7 @@ cd ~/code/my_ctsm_code/cime/scripts
 ./create_newcase --case /glade/work/lyujie/partiflux_case --res CLM_USRDAT --compset 2000_DATM%1PT_CLM60%BGC_SICE_SOCN_SROF_SGLC_SWAV_SESP --output-root /glade/derecho/scratch/lyujie/partiflux_output --run-unsupported --user-mods-dir 
 ```
 
-Then go to your case direcotory
+Then go to your case directory
 ```
 cd /glade/work/lyujie/partiflux_case
 ./xmlchange --force CLM_USRDAT_DIR=/glade/work/lyujie/forcing_DE-Tha/DE-Tha

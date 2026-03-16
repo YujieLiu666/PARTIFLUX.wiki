@@ -37,3 +37,37 @@ Create datasets for a single geographic point
 ```
 
 Please find out the table for PFT indices [here](https://escomp.github.io/CTSM/release-clm5.0/tech_note/Ecosystem/CLM50_Tech_Note_Ecosystem.html).
+
+#2. AD 
+
+```
+cd ~/code/my_ctsm_code/cime/scripts
+./create_newcase --case /glade/work/lyujie/partiflux_case --res CLM_USRDAT --compset 2000_DATM%1PT_CLM60%BGC_SICE_SOCN_SROF_SGLC_SWAV_SESP --output-root /glade/derecho/scratch/lyujie/partiflux_output --run-unsupported --user-mods-dir 
+```
+
+Then go to your case direcotory
+```
+cd /glade/work/lyujie/partiflux_case
+./xmlchange --force CLM_USRDAT_DIR=/glade/work/lyujie/forcing_DE-Tha/DE-Tha
+./xmlchange --force DATM_MODE=CLMNLDAS2
+./xmlchange --force PTS_LON=$my_lon
+./xmlchange --force PTS_LAT=$my_lat
+./xmlchange --force DATM_PRESAERO=SSP3-7.0
+./xmlchange --force DATM_CO2_TSERIES=SSP3-7.0
+./xmlchange --force DATM_PRESNDEP=SSP3-7.0
+./xmlchange --force MPILIB=mpi-serial
+./xmlchange --force PIO_TYPENAME=netcdf
+./xmlchange --force --force DATM_YR_ALIGN=2000,DATM_YR_END=$YREND,DATM_YR_START=$YRSTART
+./xmlchange --force CLM_ACCELERATED_SPINUP=on
+./xmlchange --force --force CLM_FORCE_COLDSTART=on
+./xmlchange --force --force STOP_N=100
+./xmlchange --force --force RESUBMIT=1
+./xmlchange --force RUN_STARTDATE=1000-01-01
+./xmlchange DATM_YR_START=2000,DATM_YR_END=2000,DATM_YR_ALIGN=2000
+./xmlchange CLM_ACCELERATED_SPINUP=on,CLM_FORCE_COLDSTART=on
+./xmlchange RUN_STARTDATE=1000-01-01
+./case.setup
+./case.build
+./preview_namelists
+#./case.submit
+```

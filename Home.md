@@ -48,16 +48,15 @@ cd ~/code/my_ctsm_code/cime/scripts
 Then go to your case directory. We are cycling the forcings of available years from FLUXNET for 200 years in AD spin up mode and then 100 years in regular spin up mode.
 ```
 cd /glade/work/lyujie/partiflux_case
-./xmlchange --force CLM_USRDAT_DIR=/glade/work/lyujie/forcing_DE-Tha/DE-Tha
-./xmlchange --force DATM_MODE=CLMNLDAS2
+#./xmlchange --force CLM_USRDAT_DIR=/glade/work/lyujie/forcing_DE-Tha/DE-Tha
 ./xmlchange --force PTS_LON=$my_lon
 ./xmlchange --force PTS_LAT=$my_lat
-./xmlchange --force DATM_PRESAERO=SSP3-7.0
-./xmlchange --force DATM_CO2_TSERIES=SSP3-7.0
-./xmlchange --force DATM_PRESNDEP=SSP3-7.0
-./xmlchange --force MPILIB=mpi-serial
-./xmlchange --force PIO_TYPENAME=netcdf
-./xmlchange --force --force DATM_YR_ALIGN=2000,DATM_YR_END=$YREND,DATM_YR_START=$YRSTART
+#./xmlchange --force DATM_PRESAERO=SSP3-7.0
+#./xmlchange --force DATM_CO2_TSERIES=SSP3-7.0
+#./xmlchange --force DATM_PRESNDEP=SSP3-7.0
+#./xmlchange --force MPILIB=mpi-serial
+#./xmlchange --force PIO_TYPENAME=netcdf
+./xmlchange --force --force DATM_YR_ALIGN=$YRSTART,DATM_YR_END=$YREND,DATM_YR_START=$YRSTART
 ./xmlchange --force CLM_ACCELERATED_SPINUP=on
 ./xmlchange --force --force CLM_FORCE_COLDSTART=on
 ./xmlchange --force --force STOP_N=100

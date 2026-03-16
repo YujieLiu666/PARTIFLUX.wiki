@@ -31,7 +31,7 @@ Create datasets for a single geographic point
    --uniform-snowpack \
    --datm-syr $YRSTART \
    --datm-eyr $YREND \
-   --dompft=3 \
+   #--dompft=3 \
    --outdir /glade/work/lyujie/partiflux_input \
    --overwrite
 ```

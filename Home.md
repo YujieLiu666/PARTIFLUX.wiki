@@ -38,7 +38,7 @@ Create datasets for a single geographic point
    --overwrite
 ```
 
-Please find out the table for PFT indices [here](https://escomp.github.io/CTSM/release-clm5.0/tech_note/Ecosystem/CLM50_Tech_Note_Ecosystem.html).
+We do not specify PFT here. A full list for PFT indices can be found [here](https://escomp.github.io/CTSM/release-clm5.0/tech_note/Ecosystem/CLM50_Tech_Note_Ecosystem.html).
 
 # 2. AD 
 

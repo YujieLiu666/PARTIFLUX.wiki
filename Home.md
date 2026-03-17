@@ -123,3 +123,8 @@ Then, I re-do
 ./case.submit
 ```
 
+# Requirement for output
+- Temporal scale: 30-min
+- Format: nc
+- Variables: 
+- Naming: site_name_CLM.nc

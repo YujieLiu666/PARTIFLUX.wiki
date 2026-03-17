@@ -29,8 +29,8 @@ Create datasets for a single geographic point
    --lon-type 180 \
    --site $my_site \
    --create-surface \
-   --create-datm \
-   --uniform-snowpack \
+   --create-datm \ # double-check
+   #--uniform-snowpack \
    --datm-syr $YRSTART \
    --datm-eyr $YREND \
    #--dompft=3 \
